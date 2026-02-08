@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiCacino - Premium Card Games</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <h1>MiCacino</h1>
+        <p class="sub-header">EL DESTINO DE LOS GANADORES</p>
+    </header>
+
+    <main id="app">
+        <!-- Hub View -->
+        <section id="hub-view" class="hub-view">
+            <div class="game-card" onclick="startGame('blackjack')">
+                <img src="/home/cris_sic/.gemini/antigravity/brain/226b4b58-1d18-45da-a33e-ffee1a0ad3c2/blackjack_icon_1770521793402.png" alt="Blackjack">
+                <h2>Blackjack</h2>
+                <p>Enfréntate al crupier y llega a 21.</p>
+                <button class="btn btn-primary" style="margin-top: 1rem;">Jugar Ahora</button>
+            </div>
+            <div class="game-card" onclick="startGame('high-low')">
+                <img src="/home/cris_sic/.gemini/antigravity/brain/226b4b58-1d18-45da-a33e-ffee1a0ad3c2/high_low_icon_1770521808680.png" alt="Higher or Lower">
+                <h2>Higher or Lower</h2>
+                <p>¿Será la siguiente carta mayor o menor?</p>
+                <button class="btn btn-primary" style="margin-top: 1rem;">Probar Suerte</button>
+            </div>
+        </section>
+
+        <!-- Blackjack View -->
+        <section id="blackjack-view" class="game-view">
+            <div class="table-surface">
+                <div class="dealer-section">
+                    <h3 style="text-align: center; margin-bottom: 0.5rem; opacity: 0.7;">CRUPIER</h3>
+                    <div id="dealer-hand" class="hand"></div>
+                    <div id="dealer-score" style="text-align: center; font-weight: bold;"></div>
+                </div>
+
+                <div class="player-section">
+                    <div id="player-score" style="text-align: center; font-weight: bold; margin-bottom: 0.5rem;"></div>
+                    <div id="player-hand" class="hand"></div>
+                    <h3 style="text-align: center; margin-top: 0.5rem; color: var(--accent-gold);">TU MANO</h3>
+                </div>
+                
+                <div id="game-message" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem; font-weight: bold; text-shadow: 0 0 10px rgba(0,0,0,0.8); pointer-events: none; text-align: center;"></div>
+            </div>
+
+            <div class="controls">
+                <button id="hit-btn" class="btn btn-primary" onclick="hit()">Pedir (Hit)</button>
+                <button id="stand-btn" class="btn btn-primary" onclick="stand()">Plantarse (Stand)</button>
+                <button id="reset-bj-btn" class="btn btn-primary" style="display: none;" onclick="resetBlackjack()">Nueva Mano</button>
+                <button class="btn" style="background: var(--glass-bg); color: white;" onclick="showHub()">Volver al Hub</button>
+            </div>
+        </section>
+
+        <!-- Higher or Lower View -->
+        <section id="high-low-view" class="game-view">
+            <div class="table-surface">
+                <div style="text-align: center;">
+                    <h3 style="margin-bottom: 1rem; opacity: 0.7;">Racha Actual: <span id="hl-streak" style="color: var(--accent-gold);">0</span></h3>
+                    <div class="hand">
+                        <div id="current-card" class="card"></div>
+                        <div id="next-card" class="card" style="background: rgba(255,255,255,0.1); border: 2px dashed rgba(255,255,255,0.3); justify-content: center; align-items: center; color: rgba(255,255,255,0.3); font-size: 3rem;">?</div>
+                    </div>
+                </div>
+                <div id="hl-message" style="position: absolute; top: 60%; left: 50%; transform: translate(-50%, -50%); font-size: 1.5rem; font-weight: bold; text-align: center;"></div>
+            </div>
+
+            <div class="controls">
+                <button id="higher-btn" class="btn btn-primary" onclick="guess('higher')">Mayor &uarr;</button>
+                <button id="lower-btn" class="btn btn-primary" onclick="guess('lower')">Menor &darr;</button>
+                <button id="reset-hl-btn" class="btn btn-primary" style="display: none;" onclick="resetHighLow()">Reiniciar</button>
+                <button class="btn" style="background: var(--glass-bg); color: white;" onclick="showHub()">Volver al Hub</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
