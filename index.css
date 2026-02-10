@@ -1,13 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
 
 :root {
-  --bg-color: #0d1b11; /* Deep Emerald Black */
-  --table-color: #1b4d32; /* Casino Green */
+  --bg-color: #0d1b11;
+  /* Deep Emerald Black */
+  --table-color: #1b4d32;
+  /* Casino Green */
   --accent-gold: #d4af37;
   --accent-gold-bright: #f9d71c;
   --light-text: #f0f0f0;
   --dark-text: #1a1a1a;
-  --card-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   --glass-bg: rgba(255, 255, 255, 0.05);
   --glass-border: rgba(255, 255, 255, 0.1);
 }
@@ -33,7 +35,7 @@ header {
   width: 100%;
   padding: 2rem;
   text-align: center;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), transparent);
 }
 
 h1 {
@@ -86,7 +88,7 @@ main {
   transform: translateY(-10px) scale(1.02);
   border-color: var(--accent-gold);
   background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.1);
 }
 
 .game-card img {
@@ -132,16 +134,18 @@ main {
 }
 
 .table-surface {
+  font-family: 'Outfit', sans-serif;
   background-color: var(--table-color);
   border-radius: 100px 100px 20px 20px;
   padding: 3rem;
-  box-shadow: inset 0 0 100px rgba(0,0,0,0.5), 0 20px 50px rgba(0,0,0,0.6);
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5), 0 20px 50px rgba(0, 0, 0, 0.6);
   border: 10px solid #2c1a0a;
   min-height: 500px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
+  overflow: visible;
 }
 
 .hand {
@@ -167,7 +171,9 @@ main {
   animation: deal 0.5s ease-out forwards;
 }
 
-.card.red { color: #d63031; }
+.card.red {
+  color: #d63031;
+}
 
 .controls {
   display: flex;
@@ -177,11 +183,110 @@ main {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes deal {
-  from { transform: translateY(-300px) rotate(20deg); opacity: 0; }
-  to { transform: translateY(0) rotate(0); opacity: 1; }
+  from {
+    transform: translateY(-300px) rotate(20deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* Danes Specific Styles */
+.card-row {
+  position: relative;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+}
+
+.card.back {
+  background: linear-gradient(135deg, #1b4d32, #0d1b11);
+  border: 2px solid var(--accent-gold);
+}
+
+.card.back::after {
+  content: 'M';
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.card.selected {
+  box-shadow: 0 0 20px var(--accent-gold-bright), 0 0 40px var(--accent-gold);
+  transform: translateY(-20px);
+  z-index: 10;
+}
+
+.card:hover:not(.back) {
+  z-index: 5;
+}
+
+#danes-pile-container .card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: all 0.3s ease;
+}
+
+#danes-discard-container .card {
+  filter: brightness(0.3) grayscale(0.8);
+  transform: rotate(-10deg);
+}
+
+#danes-discard-container::after {
+  content: '⚖️';
+  /* Paperweight icon */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5rem;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.6;
+}
+
+#danes-pile-container,
+#danes-deck {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#danes-player-hand {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 400px;
+  margin-top: 20px;
+}
+
+.danes-player-area {
+  padding: 10px;
+  border-radius: 15px;
+}
+
+#deck-count,
+#pile-count,
+#discard-count {
+  font-weight: bold;
+  color: var(--accent-gold-bright);
 }
